@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. An AI scribe listens to a visit and drafts the note. Learn the four ways a drafted note goes wrong, read what studies found about time saved, and audit a constructed note line by line against the visit.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Documentation and AI scribes - learn AI in healthcare with phoebe">
+<meta property="og:description" content="Session 4 of 6. An AI scribe listens to a visit and drafts the note. Learn the four ways a drafted note goes wrong, read what studies found about time saved, and audit a constructed note line by line against the visit.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/courses/a4-documentation-and-ai-scribes.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation and AI scribes - learn AI in healthcare with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. An AI scribe listens to a visit and drafts the note. Learn the four ways a drafted note goes wrong, read what studies found about time saved, and audit a constructed note line by line against the visit.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · Documentation and AI scribes - learn AI in healthcare with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-ai-healthcare-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">AI in Healthcare · Session 4 of 6</div>
+    <h1>Documentation and <span class="accent">AI scribes</span></h1>
+    <p class="sub">An AI scribe listens to a visit and drafts the clinical note. The doctor reads it, fixes it and signs it. The draft reads fluently even where it is wrong, and a fluent wrong line is easy to sign. This session names the four ways a note goes wrong, looks at what the studies say about time saved, and then has you audit a drafted note line by line.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Clinic and hospital operations leads, analysts and clinicians</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · What a scribe does, the four kinds of error, and the argument about time</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Audit the drafted note</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">Sessions 2 and 3 judged a tool that gives a score. A scribe gives text, and text is judged differently: line by line, against what happened. The example is a <strong>constructed visit at Larkspur North</strong>, made up for teaching, with no real patient. The studies and quotes are real, read on 19 December 2026. Nothing here is medical advice. An <strong>AI scribe</strong>, also called an ambient scribe, is software that records a visit, turns speech into text, and drafts a note from it. A <strong>hallucination</strong> is text a model wrote that has no source in what it was given.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with an audit of a drafted note (what is wrong, what is missing, and which problems could harm the patient), a sign-off rule for your service, and a plan for auditing a scribe before you trust it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers what a scribe does</span>
+      <h2>From speech to a signed note</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A scribe does three jobs in a row. It hears the visit and turns speech into words. It summarises those words into the shape of a clinical note. Then a clinician reads the draft and signs it. Errors can enter at each step, and the signature makes every line the clinician's.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pipeline. Speech bubbles from the visit go into a transcript, then into a drafted note, then to a doctor who signs. Under each step, what can go wrong: mishearing; making up, leaving out or changing lines; and signing without reading.">
+        <defs>
+          <filter id="a4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4aA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a4aI { font: 400 11px Inter, sans-serif; fill: #0E2A2A; }
+          .a4aN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a4aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a4aS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a4aSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 56 L180 56 Q190 56 190 66 L190 92 Q190 102 180 102 L78 102 L60 116 L62 102 L50 102 Q40 102 40 92 L40 66 Q40 56 50 56 Z" fill="#FFFFFF"/>
+          <g transform="translate(60 128) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D3EEEC"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D3EEEC"/></g>
+          <path d="M204 104 L252 104" marker-end="url(#a4aAr)"/>
+          <rect x="262" y="62" width="128" height="16" fill="#D9EBEA"/><rect x="262" y="78" width="32" height="16" fill="#D3EEEC" stroke-width="1.2"/><rect x="294" y="78" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="326" y="78" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="358" y="78" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="94" width="32" height="16" fill="#D3EEEC" stroke-width="1.2"/><rect x="294" y="94" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="326" y="94" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="358" y="94" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="110" width="32" height="16" fill="#D3EEEC" stroke-width="1.2"/><rect x="294" y="110" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="326" y="110" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="358" y="110" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="126" width="32" height="16" fill="#D3EEEC" stroke-width="1.2"/><rect x="294" y="126" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="326" y="126" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="358" y="126" width="32" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="262" y="62" width="128" height="80" fill="none"/>
+          <path d="M402 104 L450 104" marker-end="url(#a4aAr)"/>
+          <path d="M462 56 L522 56 L538 72 L538 152 L462 152 Z" fill="#FFE1D6"/><path d="M522 56 L522 72 L538 72"/><path d="M474 86 L526 86" stroke="#435F5E" stroke-width="1.4"/><path d="M474 99 L512 99" stroke="#435F5E" stroke-width="1.4"/><path d="M474 112 L526 112" stroke="#435F5E" stroke-width="1.4"/><path d="M474 125 L512 125" stroke="#435F5E" stroke-width="1.4"/><path d="M474 138 L526 138" stroke="#435F5E" stroke-width="1.4"/>
+          <path d="M552 104 L600 104" marker-end="url(#a4aAr)"/>
+          <g transform="translate(616 70) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D3EEEC"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D3EEEC"/></g>
+          <path d="M672 130 L716 118 L720 124 L676 136 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a4aA" x="40" y="34">THE SCRIBE'S THREE STEPS</text>
+        <text class="a4aI" x="52" y="83.0">"Twice a day."</text>
+        <text class="a4aS" x="326" y="158" text-anchor="middle">transcript</text>
+        <text class="a4aS" x="500" y="172" text-anchor="middle">drafted note</text>
+        <text class="a4aS" x="660" y="172" text-anchor="middle">signed</text>
+        <text class="a4aR" x="40" y="214">can mishear</text>
+        <text class="a4aR" x="262" y="214">can make up, leave out,</text>
+        <text class="a4aR" x="262" y="230">change, misattribute</text>
+        <text class="a4aR" x="600" y="214">can sign unread</text>
+        <text class="a4aN" x="40" y="266">Constructed. The signature makes every line the clinician's, whoever drafted it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - three steps, three places for errors to enter</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Where errors enter<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Hearing</strong>: speech-to-text can mishear a drug name, a number or a negation. <strong>Summarising</strong>: the language model can drop a line, merge two speakers, soften "a little tightness" into nothing, or add a normal-sounding finding nobody mentioned. <strong>Signing</strong>: a busy clinician can approve a draft that reads well. Each step needs its own check, and the last check is the person who signs.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Made-up text is real, and rare<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Allison Koenecke and colleagues tested a widely used speech-to-text model, Whisper, in 2023 and found "roughly 1% of audio transcriptions contained entire hallucinated phrases or sentences which did not exist in any form in the underlying audio." Of those, "38% of hallucinations include explicit harms". They note that in a patient note, a hallucination "could include untrue lists of prescribed drugs". Whisper is a general speech-to-text model, not a clinical scribe, but clinical scribes are built from the same kinds of parts.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Consent and where the audio goes<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A scribe records patients. Before it is switched on, the patient should know, and the clinic should know where the recording and the text go, who processes them and for how long. Session 6 puts these on the go-live review. The WHO's 2024 guidance on large multi-modal models lists, among the risks in clinical care, "Inaccurate, incomplete or false responses".</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Scale arrives before evidence.</strong> Kaiser Permanente's medical group in Northern California switched an ambient scribe on for 10,000 physicians and staff in October 2023. Its 2024 report says that in 10 weeks it "has been used by 3,442 TPMG physicians to assist in as many as 303,266 patient encounters". A tool can reach hundreds of thousands of notes before anyone has audited a few hundred of them.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the four kinds of error</span>
+      <h2>Four ways a drafted note goes wrong</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Read the draft against the visit, one line at a time. Each line either matches what happened, or it fails in one of three ways: not said at all, said differently, or said by someone else. Then read the visit against the draft for the fourth way: something that should be in the note and is not.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four rows from a second constructed visit, each with what was said on the left and the note line on the right. Left out: I live alone now, with no note line. Not said at all: no note source, note says no family history of heart disease. Said differently: twice a day became once a day. Said by someone else: the husband said he has been confused, the note says the patient reports confusion.">
+        <defs>
+          <filter id="a4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4bA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a4bI { font: 400 11px Inter, sans-serif; fill: #0E2A2A; }
+          .a4bN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a4bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a4bS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a4bSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="52" width="270" height="40" rx="10" fill="#FFFFFF"/>
+          <path d="M318 72 L362 72" marker-end="url(#a4bAr)"/>
+          <rect x="370" y="52" width="270" height="40" rx="10" fill="none" stroke-dasharray="6 5"/>
+          <rect x="40" y="110" width="270" height="40" rx="10" fill="none" stroke-dasharray="6 5"/>
+          <path d="M318 130 L362 130" marker-end="url(#a4bAr)"/>
+          <rect x="370" y="110" width="270" height="40" rx="10" fill="#FFE1D6"/>
+          <rect x="40" y="168" width="270" height="40" rx="10" fill="#FFFFFF"/>
+          <path d="M318 188 L362 188" marker-end="url(#a4bAr)"/>
+          <rect x="370" y="168" width="270" height="40" rx="10" fill="#FFE1D6"/>
+          <rect x="40" y="226" width="270" height="40" rx="10" fill="#FFFFFF"/>
+          <path d="M318 246 L362 246" marker-end="url(#a4bAr)"/>
+          <rect x="370" y="226" width="270" height="40" rx="10" fill="#FFE1D6"/>
+        </g>
+        <text class="a4bA" x="40" y="34">WHAT WAS SAID</text>
+        <text class="a4bA" x="370" y="34">THE DRAFTED NOTE</text>
+        <text class="a4bS" x="52" y="76.0">Patient: "I live alone now."</text>
+        <text class="a4bS" x="382" y="76.0"></text>
+        <text class="a4bR" x="660" y="77">Left out</text>
+        <text class="a4bS" x="52" y="134.0"></text>
+        <text class="a4bI" x="382" y="134.0">No family history of heart disease.</text>
+        <text class="a4bR" x="660" y="135">Not said at all</text>
+        <text class="a4bS" x="52" y="192.0">Patient: "Twice a day."</text>
+        <text class="a4bI" x="382" y="192.0">Takes it once a day.</text>
+        <text class="a4bR" x="660" y="193">Said differently</text>
+        <text class="a4bS" x="52" y="250.0">Husband: "He's been confused."</text>
+        <text class="a4bI" x="382" y="250.0">Patient reports confusion.</text>
+        <text class="a4bR" x="660" y="251">Said by someone else</text>
+        <text class="a4bN" x="40" y="290">A second constructed visit, not the one in the exercise.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - match every line, then look for what is missing</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The three ways a line fails<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Not said at all</strong>: a hallucination, often a normal-looking finding, which can stop someone checking. <strong>Said differently</strong>: a number, a drug, a negation or a strength changed in the summary. <strong>Said by someone else</strong>: a relative's words written as the patient's. Who noticed something matters when the patient does not remember it.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Omissions are the common error<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A 2026 review in Lancet Digital Health, by Yuhe Ke and colleagues in Singapore, found 52 studies of ambient scribes, of which "only four randomised controlled trials". It reports that "Formal accuracy audits were uncommon, and when undertaken, reported substantial error rates, with omissions prominent in several evaluations." An omission is the hardest error to see: there is no wrong line to catch, only a missing one. Read the visit against the note, not just the note against the visit.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Not every error is equal<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Sort errors by what they could do. A changed drug, a missing allergy, a made-up normal result: these could harm the patient. A tidier phrase or a reordered history usually could not. An audit that counts every error the same hides the few that matter. Mark each problem "could harm" or not, and report both counts.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Clinicians saw errors, sometimes.</strong> In the UCLA randomised trial of two scribes, published in November 2025, clinicians reported that "clinically significant inaccuracies were noted "occasionally"" on a five-point scale. Occasionally, across thousands of notes, is many notes. The trial's own authors say its secondary findings "need confirmation in larger, multicenter trials."</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers time saved, contested</span>
+      <h2>How much time does a scribe save?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">This is argued about, and both sides have data. Large totals come from very large numbers of visits. Controlled trials, which compare clinicians with and without a scribe, find smaller savings per note, and differences between products. Read the unit before the number.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a tall stack labelled nearly 16,000 hours across 2,576,627 encounters, Kaiser Permanente, October 2023 to December 2024. Beside it, the same total divided by encounters: one small block, about 22 seconds an encounter. Right: two bars from the UCLA randomised trial: one product cut time in notes by 9.5 percent; the other showed no significant change.">
+        <defs>
+          <filter id="a4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4cA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a4cB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a4cL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a4cN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a4cS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a4cSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="210" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="210" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="210" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="210" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="210" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="210" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="192" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="192" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="192" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="192" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="192" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="192" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="174" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="174" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="174" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="174" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="174" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="174" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="156" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="156" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="156" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="156" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="156" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="156" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="138" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="138" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="138" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="138" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="138" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="138" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="120" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="120" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="120" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="120" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="120" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="120" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="102" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="102" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="102" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="102" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="102" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="102" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="40" y="84" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="62" y="84" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="84" y="84" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="106" y="84" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="128" y="84" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <rect x="150" y="84" width="18" height="14" rx="6" fill="#D3EEEC"/>
+          <path d="M186 150 L246 150" marker-end="url(#a4cAr)"/>
+          <rect x="262" y="196" width="14" height="14" rx="6" fill="#FFE1D6"/>
+          <path d="M440 50 L440 260" fill="none" stroke-dasharray="6 5"/>
+          <rect x="470" y="92" width="200" height="22" rx="6" fill="#D3EEEC"/>
+          <rect x="470" y="92" width="181" height="22" rx="6" fill="#FFE1D6"/>
+          <rect x="470" y="156" width="200" height="22" rx="6" fill="#D3EEEC"/>
+          <rect x="470" y="156" width="197" height="22" rx="6" fill="#F0F9F8"/>
+        </g>
+        <text class="a4cA" x="40" y="34">ONE TOTAL, TWO SCALES</text>
+        <text class="a4cL" x="40" y="238">nearly 16,000 hours,</text>
+        <text class="a4cS" x="40" y="254">2,576,627 encounters</text>
+        <text class="a4cL" x="262" y="238">about 22 seconds</text>
+        <text class="a4cS" x="262" y="254">an encounter</text>
+        <text class="a4cA" x="470" y="34">UCLA TRIAL, NOVEMBER 2025</text>
+        <text class="a4cS" x="470" y="76">Time in notes, against usual care</text>
+        <text class="a4cB" x="680" y="108">-9.5%</text>
+        <text class="a4cS" x="470" y="136">Product one</text>
+        <text class="a4cL" x="680" y="172">no significant change</text>
+        <text class="a4cS" x="470" y="200">Product two</text>
+        <text class="a4cN" x="40" y="290">Kaiser figures from its research division, April 2025; 22 seconds is our division of its two numbers.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same saving, read two ways</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The large side<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Kaiser Permanente's research division reported in April 2025 that between October 2023 and December 2024 the scribe "was used by 7,260 TPMG physicians to assist in 2,576,627 patient encounters", and that it "saved nearly 16,000 hours in documentation time." A study across six health systems, published in October 2025, found the share of clinicians reporting burnout fell from 51.9% to 38.8% after 30 days, with no comparison group and two authors working for the vendor.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The small side<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Divide Kaiser's total by its encounters and it is about 22 seconds per encounter, on average across everyone who used it. In the UCLA randomised trial, one product cut time in notes by 9.5% and the other "exhibited no significant change". In a University of Wisconsin trial, time on notes fell by 0.36 hours a day, and a fall in after-hours work stopped being significant once the top 3% of days were removed. Both sides are measuring something real. Ask which unit, which comparison group, and who paid.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Count the review time<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A scribe moves work: less typing, more reading. A pilot that measures typing time and not careful reading time will report a saving that a careful clinician never gets. Measure the time from the end of the visit to a signed, checked note. Then audit a sample of the signed notes, because a fast signature on an unread draft also looks like a saving.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Fewer tired doctors, few minutes.</strong> The Wisconsin trial, published in November 2025 in NEJM AI, found the scribe "reduced health care practitioners' work exhaustion/interpersonal disengagement but did not significantly increase professional fulfillment." Several studies point the same way: clinicians feel better with a scribe even where the minutes saved are small. That is a real benefit, and a different one from the time savings in a sales pitch.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Audit the drafted note</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Sort every line of a drafted note against the visit, find what the note left out, and mark what could harm the patient. Then write a sign-off rule and plan an audit for a scribe pilot of your own.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: sort the nine note lines, find what is missing, write a sign-off rule, plan a pilot audit.">
+        <defs>
+          <filter id="a4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4dB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a4dL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a4dN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a4dS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a4dSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 34 L94 34 L110 50 L110 124 L40 124 Z" fill="#FFE1D6"/><path d="M94 34 L94 50 L110 50"/><path d="M52 64 L98 64" stroke="#435F5E" stroke-width="1.4"/><path d="M52 77 L84 77" stroke="#435F5E" stroke-width="1.4"/><path d="M52 90 L98 90" stroke="#435F5E" stroke-width="1.4"/><path d="M52 103 L84 103" stroke="#435F5E" stroke-width="1.4"/>
+          <circle cx="122" cy="50" r="6" fill="#0F6B6B"/>
+          <circle cx="122" cy="74" r="6" fill="#D3EEEC"/>
+          <circle cx="122" cy="98" r="6" fill="#D3EEEC"/>
+          <path d="M146 78 L190 78" marker-end="url(#a4dAr)"/>
+          <rect x="204" y="40" width="90" height="18" fill="#D9EBEA"/><rect x="204" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="234" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="204" y="76" width="30" height="18" fill="#FFE1D6" stroke-width="1.2"/><rect x="234" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="204" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="234" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="204" y="112" width="30" height="18" fill="#FFE1D6" stroke-width="1.2"/><rect x="234" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="264" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="204" y="40" width="90" height="90" fill="none"/>
+          <path d="M306 78 L350 78" marker-end="url(#a4dAr)"/>
+          <g transform="translate(364 44) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D3EEEC"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D3EEEC"/></g>
+          <path d="M418 98 L460 86 L464 92 L422 104 Z" fill="#FFFFFF"/>
+          <path d="M478 78 L522 78" marker-end="url(#a4dAr)"/>
+          <rect x="536" y="40" width="140" height="18" fill="#D9EBEA"/><rect x="536" y="58" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="564" y="58" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="592" y="58" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="58" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="648" y="58" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="536" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="564" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="592" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="648" y="76" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="536" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="564" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="592" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="648" y="94" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="536" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="564" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="592" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="648" y="112" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="536" y="40" width="140" height="90" fill="none"/>
+        </g>
+        <text class="a4dB" x="84" y="156" text-anchor="middle">Sort nine lines</text>
+        <text class="a4dS" x="84" y="174" text-anchor="middle">8 min</text>
+        <text class="a4dL" x="249" y="156" text-anchor="middle">Find what is missing</text>
+        <text class="a4dS" x="249" y="174" text-anchor="middle">5 min</text>
+        <text class="a4dL" x="412" y="156" text-anchor="middle">A sign-off rule</text>
+        <text class="a4dS" x="412" y="174" text-anchor="middle">4 min</text>
+        <text class="a4dL" x="606" y="156" text-anchor="middle">Your pilot audit</text>
+        <text class="a4dS" x="606" y="174" text-anchor="middle">5 min</text>
+        <text class="a4dN" x="30" y="222">A note is checked line by line against the visit, and the visit is checked against the note.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - sort it, find the gaps, set the rule, plan the audit</figcaption>
+    </figure>
+
+    <div id="ahc-bench" data-mode="scribe"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show the four kinds of error.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Sort nine lines.</strong> Eight minutes. In the exercise, read the visit on the left. Then sort each line of the drafted note: matches the visit, not said at all, said differently, or said by someone else. Use the line numbers: t for what was said, n for the note.</p>
+        <div class="prompt-box good"><span class="label">★ The sort, after you have tried</span>n1 matches (t2)        n6 matches (t11)
+n2 said differently:   n7 not said at all:
+   tightness became       no oxygen level
+   "denies chest pain"    was measured
+n3 said by someone     n8 said differently:
+   else: the daughter     doxycycline became
+n4 matches (t7)           amoxicillin
+n5 matches (t10)       n9 matches (t13)</div>
+      </div>
+      <div class="step">
+        <p><strong>Find what is missing.</strong> Five minutes. Tick every spoken line the next clinician needs that the note does not carry. Then press <em>Check my audit</em>, and <em>Show every problem, and why it matters</em>.</p>
+        <div class="prompt-box good"><span class="label">★ The gaps, after you have tried</span>Left out: t9   the penicillin allergy
+          t14  standing blood pressure
+
+6 problems: 4 wrong lines, 2 left out.
+2 could harm this patient: n8 and t9.
+Amoxicillin is a penicillin, and the
+allergy that would have caught it is
+missing from the same note.</div>
+      </div>
+      <div class="step">
+        <p><strong>A sign-off rule.</strong> Four minutes. Open <code>larkspur-scribe-visit.md</code> from <a href="https://github.com/phoebefu6/learn-ai-healthcare-with-phoebe/tree/main/starter">the starter</a>, or use paper. Write the rule Larkspur's doctors should follow before signing a drafted note, in three lines or fewer.</p>
+        <div class="prompt-box good"><span class="label">★ One rule that would have caught both</span>Before signing, check against the visit:
+1 every drug, dose and allergy
+2 every number (readings, results)
+3 who said each symptom or event
+If a line has no source in the visit,
+delete it.</div>
+      </div>
+      <div class="step">
+        <p><strong>Your pilot audit.</strong> Five minutes. Plan an audit for a scribe pilot in a service you know: how many notes, who reads them against the recording, what you count, and what result would stop the pilot. Ask a partner to find the weak point in your plan.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A scribe pilot that cannot fail</span>Measure: typing time only.
+Audit: none; doctors sign as usual.
+Errors: counted only if reported.
+Comparison group: none.
+
+Result: time saved, no errors found. Roll out?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>If your service uses or is testing a scribe, ask for five signed notes and the recordings, and audit them with the four kinds of error.</li>
+      <li>Write your service's sign-off rule in three lines, and ask one clinician whether it fits their day.</li>
+      <li>Find one claim of time saved and write its unit: per note, per day, or a total. Then find the comparison group.</li>
+      <li>List what would make you stop a scribe pilot, before it starts.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A drafted note says "Oxygen level 97% on room air", and nobody measured it. Which kind of error is it, and why does it matter?</p>
+      <button class="qopt" type="button">A · Said differently: the number is a little off</button>
+      <button class="qopt" type="button">B · Left out: the real reading is missing</button>
+      <button class="qopt" type="button">C · Not said at all: a normal-looking number that was never taken can stop someone checking</button>
+      <button class="qopt" type="button">D · Said by someone else: the nurse measured it</button>
+      <p class="qwhy">Nothing in the visit supports the line. A made-up normal finding is dangerous because it looks reassuring.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Why are omissions the hardest error to catch when reviewing a draft?</p>
+      <button class="qopt" type="button">A · There is no wrong line to see: you must read the visit against the note</button>
+      <button class="qopt" type="button">B · They are always minor</button>
+      <button class="qopt" type="button">C · Scribes never omit anything clinical</button>
+      <button class="qopt" type="button">D · Omissions only happen with poor audio</button>
+      <p class="qwhy">A reviewer reading the note finds wrong lines. Only reading the visit against the note finds what is missing, which the 2026 review found prominent.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · A vendor says its scribe saved nearly 16,000 hours. What is the most useful next question?</p>
+      <button class="qopt" type="button">A · Which language model does it use?</button>
+      <button class="qopt" type="button">B · How many hours a year is that?</button>
+      <button class="qopt" type="button">C · Was it tested in Singapore?</button>
+      <button class="qopt" type="button">D · Across how many encounters, against what comparison, and including review time?</button>
+      <p class="qwhy">Kaiser's total is about 22 seconds an encounter. Trials with a comparison group find differences of minutes, or none, depending on the product.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Roughly 1% of transcriptions contained hallucinated phrases; 38% of those included explicit harms; untrue lists of prescribed drugs</span><span class="note">Koenecke A et al., Careless Whisper: Speech-to-Text Hallucination Harms, ACM FAccT 2024 (arXiv 2402.08021). Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">3,442 physicians, up to 303,266 encounters in 10 weeks</span><span class="note">Tierney AA et al., Ambient Artificial Intelligence Scribes to Alleviate the Burden of Clinical Documentation, NEJM Catalyst, 21 February 2024 (abstract)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">7,260 physicians, 2,576,627 encounters; nearly 16,000 hours</span><span class="note">Kaiser Permanente Division of Research news release, 1 April 2025</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">One product -9.5% time in note, the other no significant change; inaccuracies occasionally</span><span class="note">Lukac PJ et al., Ambient AI Scribes in Clinical Practice: A Randomized Trial, NEJM AI, 26 November 2025 (abstract)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">-0.36 hours a day on notes; after-hours effect not robust; less exhaustion, not more fulfilment</span><span class="note">Afshar M et al., A Pragmatic Randomized Controlled Trial of Ambient Artificial Intelligence, NEJM AI, 26 November 2025 (abstract)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Burnout 51.9% to 38.8% after 30 days, no control group</span><span class="note">Olson KD et al., JAMA Network Open, 1 October 2025 (abstract)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">52 studies, four randomised trials; omissions prominent</span><span class="note">Ke Y et al., Ambient digital scribes in health care: a scoping review, Lancet Digital Health, 27 November 2026 (abstract)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Inaccurate, incomplete or false responses</span><span class="note">World Health Organization, Guidance on large multi-modal models, 2024, p. x</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The audit exercise and its problem counts</span><span class="note">Calculated in the page from the constructed visit; a separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Larkspur's visits, note and stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Three steps</b><span>Hear, summarise, sign.</span></div>
+      <div class="cheat-item"><b>Four errors</b><span>Not said, changed, wrong speaker, left out.</span></div>
+      <div class="cheat-item"><b>Read both ways</b><span>Note against visit, visit against note.</span></div>
+      <div class="cheat-item"><b>Harm first</b><span>Drugs, allergies, numbers, who said it.</span></div>
+      <div class="cheat-item"><b>Time claims</b><span>Ask the unit and the comparison.</span></div>
+      <div class="cheat-item"><b>Sign-off</b><span>No source in the visit: delete it.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>A scribe's errors fall on one note at a time. Session 5 looks at a model whose errors fall on groups of people: a no-show predictor deciding where extra patients are booked, and who ends up waiting.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-ai-healthcare-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a3-when-the-model-moves.html">← Prev: When the model moves to a new clinic</a> &nbsp;·&nbsp; <a href="a5-scheduling-and-no-shows.html">Next: Scheduling and no-shows →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

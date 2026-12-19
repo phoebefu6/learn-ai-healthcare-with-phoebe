@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Before an AI tool touches patients, run a go-live review. Learn what the EU, US, Singapore and WHO guidance asks about intended use and human oversight, what to ask of a model that retrains itself, and what patient data leaves the clinic. Then review a vendor&#x27;s pitch and fill a one-page go-live review.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Safety, privacy and the go-live review - learn AI in healthcare with phoebe">
+<meta property="og:description" content="Session 6 of 6. Before an AI tool touches patients, run a go-live review. Learn what the EU, US, Singapore and WHO guidance asks about intended use and human oversight, what to ask of a model that retrains itself, and what patient data leaves the clinic. Then review a vendor&#x27;s pitch and fill a one-page go-live review.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/courses/a6-safety-privacy-and-go-live.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safety, privacy and the go-live review - learn AI in healthcare with phoebe">
+<meta name="twitter:description" content="Session 6 of 6. Before an AI tool touches patients, run a go-live review. Learn what the EU, US, Singapore and WHO guidance asks about intended use and human oversight, what to ask of a model that retrains itself, and what patient data leaves the clinic. Then review a vendor&#x27;s pitch and fill a one-page go-live review.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 6 · Safety, privacy and the go-live review - learn AI in healthcare with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-ai-healthcare-with-phoebe</a> / Session 6 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">AI in Healthcare · Session 6 of 6</div>
+    <h1>Safety, privacy and the <span class="accent">go-live review</span></h1>
+    <p class="sub">A go-live review is a one-page check, done before an AI tool is switched on for patients, that every question from the earlier sessions has an answer and a named person behind it. This session reads what the rules ask, looks at models that change after go-live and at patient data that leaves the clinic, and then has you review a vendor's pitch claim by claim.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Clinic and hospital operations leads, analysts and clinicians</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · What the rules ask, a model that changes, and what data leaves the clinic</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Review the vendor's pitch</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">Sessions 1 to 5 each found one kind of gap: a label that copies past decisions, a base rate that makes most alerts false, a model moved to a new clinic, a drafted note with errors, a booking rule where one group waits. The go-live review collects them. The example is a <strong>constructed vendor selling an urgent-care alert to Larkspur</strong>; the vendor, its claims and Larkspur are made up for teaching. The WHO, FDA, Singapore and EU guidance and the studies quoted are real, and were read on 19 December 2026. These sessions teach how to judge AI tools and the work around them, not how to diagnose or treat anyone. Nothing here is medical or legal advice. <strong>Intended use</strong> is the written statement of which patients, which setting and which decision a tool is for. <strong>Human oversight</strong> means a named person can see what the tool did, disagree, and override it. A <strong>change control plan</strong> is a written plan, agreed before go-live, of what in a model may change and how each change is tested.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with a review of a vendor's twelve claims (which six stop the go-live and the question to ask for each), a filled go-live review for Larkspur's alert, and a first draft for an AI tool in your own service.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers intended use and human oversight</span>
+      <h2>What the rules ask</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The rules read here, from the WHO, Singapore, the US and the EU, ask two things first. Write down what the tool is for, and keep a person in charge who can override it. The EU also says when its rules start to apply to medical AI, and that date moved in 2026.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A timeline from 2021 to 2028 in two lanes. EU lane: the AI Act published July 2024; its high-risk rules for AI in medical devices were to apply from 2 August 2027; Regulation (EU) 2026/1744, published July 2026, moved that to 2 August 2028, which is shaded. Singapore and WHO lane: WHO guidance June 2021; HSA&#x27;s software medical device guidelines GL-04-R4, December 2025; Singapore&#x27;s AIHGle 2.0, March 2026.">
+        <defs>
+          <filter id="a6aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6aA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a6aB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a6aL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a6aS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a6aSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 116 L830 116" fill="none"/>
+          <circle cx="395" cy="116" r="7" fill="#0F6B6B"/>
+          <circle cx="588" cy="116" r="7" fill="#0F6B6B"/>
+          <path d="M685 74 L685 106" fill="none" stroke-dasharray="6 5"/>
+          <circle cx="685" cy="116" r="7" fill="#FFFFFF"/>
+          <circle cx="780" cy="116" r="9" fill="#FFE1D6"/>
+          <path d="M691 128 C715 150 750 150 774 130" fill="none" marker-end="url(#a6aAr)"/>
+          <path d="M40 206 L840 206" fill="none" stroke-dasharray="6 5"/>
+          <path d="M60 284 L830 284" fill="none"/>
+          <circle cx="104" cy="284" r="7" fill="#0F6B6B"/>
+          <circle cx="527" cy="284" r="7" fill="#0F6B6B"/>
+          <circle cx="553" cy="284" r="7" fill="#0F6B6B"/>
+          <path d="M60 340 L830 340" fill="none"/>
+          <path d="M60 335 L60 345" fill="none"/>
+          <path d="M155 335 L155 345" fill="none"/>
+          <path d="M250 335 L250 345" fill="none"/>
+          <path d="M345 335 L345 345" fill="none"/>
+          <path d="M440 335 L440 345" fill="none"/>
+          <path d="M535 335 L535 345" fill="none"/>
+          <path d="M630 335 L630 345" fill="none"/>
+          <path d="M725 335 L725 345" fill="none"/>
+        </g>
+        <text class="a6aA" x="40" y="34">EU AI ACT</text>
+        <text class="a6aL" x="395" y="94" text-anchor="middle">AI Act published, Jul 2024</text>
+        <text class="a6aL" x="588" y="94" text-anchor="middle">2026/1744, Jul 2026</text>
+        <text class="a6aS" x="685" y="64" text-anchor="middle">2 Aug 2027 in the 2024 text</text>
+        <text class="a6aB" x="840" y="170" text-anchor="end">2 Aug 2028: high-risk rules for</text>
+        <text class="a6aB" x="840" y="186" text-anchor="end">AI in medical devices (Annex I)</text>
+        <text class="a6aS" x="395" y="146" text-anchor="middle">Art 6(1), Annex I, Art 14</text>
+        <text class="a6aA" x="40" y="232">SINGAPORE AND WHO</text>
+        <text class="a6aL" x="104" y="262" text-anchor="middle">WHO guidance, Jun 2021</text>
+        <text class="a6aL" x="529" y="262" text-anchor="end">HSA GL-04-R4, Dec 2025</text>
+        <text class="a6aL" x="549" y="314">Singapore AIHGle 2.0, Mar 2026</text>
+        <text class="a6aS" x="60" y="362" text-anchor="middle">2021</text>
+        <text class="a6aS" x="155" y="362" text-anchor="middle">2022</text>
+        <text class="a6aS" x="250" y="362" text-anchor="middle">2023</text>
+        <text class="a6aS" x="345" y="362" text-anchor="middle">2024</text>
+        <text class="a6aS" x="440" y="362" text-anchor="middle">2025</text>
+        <text class="a6aS" x="535" y="362" text-anchor="middle">2026</text>
+        <text class="a6aS" x="630" y="362" text-anchor="middle">2027</text>
+        <text class="a6aS" x="725" y="362" text-anchor="middle">2028</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the guidance is already here; the EU's medical AI date moved to 2 August 2028</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Intended use, and when it is high-risk<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Start every review with the intended use: which patients, which setting, which decision. Everything else is judged against it. A tool tested on adults and sold for "every patient" has a gap you can see on paper.</p><p>Under the EU AI Act of 2024, an AI system is high-risk under Article 6(1) when "the AI system is intended to be used as a safety component of a product, or the AI system is itself a product, covered by the Union harmonisation legislation listed in Annex I", and that product "is required to undergo a third-party conformity assessment". Annex I lists the EU regulations on medical devices and on in vitro diagnostic devices. The 2024 text applied these rules from 2 August 2027. Regulation (EU) 2026/1744, published in July 2026, moved that to "2 August 2028". Risk tiers and obligations in depth are in <a href="https://phoebefu6.github.io/learn-ai-governance-with-phoebe/">AI Governance &amp; the EU AI Act</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Human oversight, in the rules<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Article 14 of the EU AI Act says high-risk systems must be built so "that they can be effectively overseen by natural persons during the period in which they are in use." The person overseeing must be able "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output". Singapore's AIHGle 2.0, March 2026, says "human oversight is mandatory for all Clinical and Clinical-Ops use of AI." Singapore's Health Sciences Authority, in its December 2025 guidelines for software medical devices (GL-04-R4), asks makers to "Identify the degree of human intervention in the clinical workflow." For the review: name the person, and check they can override and that each override is recorded.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The WHO's six principles<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The WHO's 2021 guidance on AI for health sets six principles: protecting human autonomy; promoting human well-being and safety and the public interest; ensuring transparency, explainability and intelligibility; fostering responsibility and accountability; ensuring inclusiveness and equity; and promoting AI that is responsive and sustainable. On oversight it says: "Human warranty requires application of regulatory principles upstream and downstream of the algorithm by establishing points of human supervision." Use the six as a last read of your review: is any one of them missing an answer?</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The date that moved.</strong> The EU AI Act, published in July 2024, said Article 6(1) and its obligations "shall apply from 2 August 2027." In July 2026, Regulation (EU) 2026/1744 changed this: for systems that are high-risk under Article 6(1) and Annex I, which includes AI in medical devices, the rules now apply from "2 August 2028". Any plan, slide or contract written before July 2026 that says August 2027 is out of date. Check the date of the text before you rely on it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers a model that changes</span>
+      <h2>A model that changes after go-live</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Some models are retrained on new data after they go live. Each retraining makes a new model, with new errors. A review that passed the old model says nothing about the new one, unless there is a plan, agreed in advance, for what may change and how each change is tested before it reaches patients.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top: a loop with no plan. A month of new visits retrains the model, and the new model goes straight to live alerts, every month; a red box says nobody decided what may change or tested the change. Bottom: with a change control plan, three parts named by the FDA: Description of Modifications, what may change; Modification Protocol, how each change is made and tested; Impact Assessment, what each change does. Then an open door to go live, and monitoring in real use.">
+        <defs>
+          <filter id="a6bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6bA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a6bH { font: 800 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a6bI { font: 400 11px Inter, sans-serif; fill: #0E2A2A; }
+          .a6bL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a6bN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a6bS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a6bSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 67 L40 109 C40 121 120 121 120 109 L120 67 Z" fill="#D3EEEC"/><ellipse cx="80.0" cy="67" rx="40.0" ry="9" fill="#FFFFFF"/>
+          <path d="M130 88 L170 88" marker-end="url(#a6bAr)"/>
+          <g transform="translate(180 53) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#FFFFFF"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M260 88 L300 88" marker-end="url(#a6bAr)"/>
+          <g transform="translate(310 60) scale(1.0)"><path d="M6 40 C12 34 10 22 12 16 C14 7 19 5 24 5 C29 5 34 7 36 16 C38 22 36 34 42 40 Z" fill="#FEF2F2"/><path d="M18 45 C20 51 28 51 30 45"/><path d="M24 5 L24 1"/></g>
+          <path d="M334 52 C334 26 80 26 80 52" fill="none" marker-end="url(#a6bAr)"/>
+          <rect x="420" y="48" width="420" height="86" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <path d="M40 170 L840 170" fill="none" stroke-dasharray="6 5"/>
+          <rect x="40" y="212" width="180" height="70" rx="10" fill="#FFE1D6"/>
+          <path d="M226 247 L250 247" marker-end="url(#a6bAr)"/>
+          <rect x="256" y="212" width="180" height="70" rx="10" fill="#FFE1D6"/>
+          <path d="M442 247 L466 247" marker-end="url(#a6bAr)"/>
+          <rect x="472" y="212" width="180" height="70" rx="10" fill="#FFE1D6"/>
+          <path d="M658 247 L690 247" marker-end="url(#a6bAr)"/>
+          <g transform="translate(700 206) scale(1.0)"><rect x="8" y="6" width="38" height="68"/><path d="M8 6 L28 14 L28 82 L8 74 Z" fill="#FFFFFF"/><path d="M0 74 L54 74"/></g>
+        </g>
+        <text class="a6bS" x="80" y="146" text-anchor="middle">new visits</text>
+        <text class="a6bS" x="215" y="146" text-anchor="middle">retrained model</text>
+        <text class="a6bS" x="334" y="146" text-anchor="middle">live alerts</text>
+        <text class="a6bH" x="432" y="79.5">Retrained every month, no written plan</text>
+        <text class="a6bS" x="432" y="95.5">Nobody decided in advance what may change,</text>
+        <text class="a6bS" x="432" y="110.5">or tested each change before it reached patients.</text>
+        <text class="a6bA" x="40" y="196">WITH A CHANGE CONTROL PLAN (US FDA, 2024)</text>
+        <text class="a6bH" x="52" y="235.0">Description of</text>
+        <text class="a6bH" x="52" y="251.0">Modifications</text>
+        <text class="a6bI" x="52" y="267.0">what may change</text>
+        <text class="a6bH" x="268" y="235.5">Modification Protocol</text>
+        <text class="a6bI" x="268" y="251.5">how each change is made and</text>
+        <text class="a6bI" x="268" y="266.5">tested</text>
+        <text class="a6bH" x="484" y="243.0">Impact Assessment</text>
+        <text class="a6bI" x="484" y="259.0">what each change does</text>
+        <text class="a6bL" x="770" y="238">go live</text>
+        <text class="a6bS" x="770" y="256">then monitor</text>
+        <text class="a6bS" x="770" y="272">in real use</text>
+        <text class="a6bN" x="40" y="330">Top row constructed. Part names quoted from the FDA's change control plan guidance.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a model that changes needs a plan for each change, written before the first one</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>The FDA's change control plan<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The US FDA's guidance on a Predetermined Change Control Plan (PCCP) for AI-enabled devices was first issued on 4 December 2024 and reissued on 18 August 2025. The maker sends the plan with its marketing submission, and the FDA reviews it "to ensure the continued safety and effectiveness of the device without necessitating additional marketing submissions for implementing each modification described in the PCCP." It has three parts: the "Description of Modifications", the "Modification Protocol" and the "Impact Assessment". In plain words: what may change, how each change is made and tested, and what effect each change has.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Monitor it in real use<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The tenth of the 2021 Good Machine Learning Practice principles from the US, Canadian and UK regulators says: "Deployed models have the capability to be monitored in "real world" use with a focus on maintained or improved safety and performance." Singapore's HSA guidelines (December 2025) warn about models that keep learning: "While this adaptability is advantageous, it also poses a risk: the system's performance may deteriorate over time without detection." They also say: "For all registered MLMD, companies must monitor the real-world performance post deployment." MLMD means machine-learning-enabled medical devices. How to build that monitoring is in <a href="https://phoebefu6.github.io/learn-ai-observability-with-phoebe/">AI Observability</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What the clinic monitors<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Monitoring is not only the vendor's job. The clinic sees what the vendor cannot: alerts a day, dismissals, the share of alerts that turned out urgent, and the urgent cases the alert missed. Session 3 showed these numbers move when a model meets a new clinic. Write down which numbers you watch, how often, who reads them, and which level makes the nurse lead pause the alert. The WHO asks the same: "Responsiveness requires that designers, developers and users continuously, systematically and transparently assess AI applications during actual use."</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The quiet retrain.</strong> Larkspur's data analyst set the alert at North to retrain itself every month on the newest visits, to keep it fresh. There was no written plan. One month a new reading was added to the visit form, and the retrained model leaned on it heavily. Alerts a day changed, and nobody had decided they should. The nurse lead noticed first, from the workload, not from a report. Constructed, and it is the case for writing the plan before the first retrain.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers data, privacy and evidence</span>
+      <h2>What leaves the clinic</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Many AI tools send patient data outside the clinic. A scribe may send the audio of a visit to its maker. A tool may send the text of a visit note to another company's language model. Before go-live, the clinic should know what leaves, who receives it, where, for how long, and on what legal basis.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A clinic drawn as a building with a patient, a speech bubble and a note inside. A dashed line marks the clinic&#x27;s walls. Two arrows cross it. One carries the audio of the visit to a scribe vendor. The other, shaded, carries the text of the visit note to a partner&#x27;s language model. Below, the four questions to ask about each.">
+        <defs>
+          <filter id="a6cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6cA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a6cI { font: 400 11px Inter, sans-serif; fill: #0E2A2A; }
+          .a6cL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a6cS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a6cSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 116 L190 48 L340 116 L340 288 L40 288 Z" fill="#F0F9F8"/>
+          <g transform="translate(64 186) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D3EEEC"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D3EEEC"/></g>
+          <path d="M128 132 L228 132 Q238 132 238 142 L238 162 Q238 172 228 172 L156 172 L138 186 L140 172 L128 172 Q118 172 118 162 L118 142 Q118 132 128 132 Z" fill="#FFFFFF"/>
+          <path d="M256 180 L300 180 L316 196 L316 262 L256 262 Z" fill="#FFFFFF"/><path d="M300 180 L300 196 L316 196"/><path d="M268 210 L304 210" stroke="#435F5E" stroke-width="1.4"/><path d="M268 223 L290 223" stroke="#435F5E" stroke-width="1.4"/><path d="M268 236 L304 236" stroke="#435F5E" stroke-width="1.4"/><path d="M268 249 L290 249" stroke="#435F5E" stroke-width="1.4"/>
+          <path d="M380 40 L380 300" fill="none" stroke-dasharray="6 5"/>
+          <path d="M246 140 L560 104" marker-end="url(#a6cAr)"/>
+          <path d="M572 83 L572 129 C572 141 652 141 652 129 L652 83 Z" fill="#D3EEEC"/><ellipse cx="612.0" cy="83" rx="40.0" ry="9" fill="#FFFFFF"/>
+          <path d="M324 222 L560 214" marker-end="url(#a6cAr)"/>
+          <path d="M572 193 L572 239 C572 251 652 251 652 239 L652 193 Z" fill="#FFE1D6"/><ellipse cx="612.0" cy="193" rx="40.0" ry="9" fill="#FFFFFF"/>
+          <path d="M40 330 L840 330" fill="none" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a6cI" x="130" y="156.0">"Since Tuesday."</text>
+        <text class="a6cS" x="190" y="314" text-anchor="middle">Larkspur, inside the walls</text>
+        <text class="a6cA" x="396" y="46">LEAVES THE CLINIC</text>
+        <text class="a6cL" x="668" y="98">Scribe vendor</text>
+        <text class="a6cS" x="668" y="116">audio of the visit</text>
+        <text class="a6cL" x="668" y="208">A partner's language</text>
+        <text class="a6cL" x="668" y="224">model: note text</text>
+        <text class="a6cS" x="668" y="242">to write each alert reason</text>
+        <text class="a6cL" x="40" y="356">For each path: who processes it, where, for how long, and on what legal basis?</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - know every path patient data takes out of the clinic</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What leaves, and who answers for it<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>List every path. The scribe in session 4 records the visit: the audio and the transcript may go to the scribe's maker. Some alerts write a reason in words by sending part of the note to another company's language model. For each path, write who processes the data, in which country, for how long it is kept, whether it is used to train their models, and on what legal basis it is sent. Consent and the legal obligations in Singapore are covered in <a href="https://phoebefu6.github.io/learn-pdpa-dnc-with-phoebe/">PDPA + DNC</a>. Ways to share less, such as removing names and anonymising, are in <a href="https://phoebefu6.github.io/learn-privacy-engineering-with-phoebe/">Privacy Engineering</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>How much oversight, and must it explain itself? (contested)<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>One side says a person must stay in charge and must be able to see why. Singapore's AIHGle 2.0 makes oversight "mandatory" for clinical use and says "AI solutions should have appropriate levels of explainability tailored to user needs and associated risks." The EU AI Act asks for oversight by design, including the power to "disregard, override or reverse the output". The 2021 regulators' principles ask about "the performance of the Human-AI team".</p><p>The other side points out that the evidence that people catch a tool's errors is thin. In the UCLA scribe trial, 2025, clinicians reported that inaccuracies were noted "occasionally". Koenecke and colleagues, 2024, showed made-up text that reads fluently. A person who signs every output is oversight on paper. Whether that is enough is still argued about. The review should at least record who checks, how, and how often they catch something.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Ask for evidence in a standard shape<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>When a vendor sends evidence, ask them to report it against TRIPOD+AI, a 27-item checklist published in the BMJ in April 2024. It "provides harmonised guidance for reporting prediction model studies, irrespective of whether regression modelling or machine learning methods have been used." It also says "The new checklist supersedes the TRIPOD 2015 checklist, which should no longer be used." A report that follows it tells you which data built the model, how it was tested, and on whom, so the gaps are easier to see.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Where does the text go?</strong> At Larkspur, the clinic manager liked that the vendor's alert explained itself in a sentence. The data analyst asked how the sentence was written. The answer was that part of each visit note went to another company's language model. Nobody at Larkspur had known. The medical director asked for the contract, the country, the time the text was kept, and the legal basis before anything else. Constructed, and the build-along has you find the same thing in a pitch.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Review the vendor's pitch</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Read twelve claims from a constructed vendor, flag the ones that should stop the go-live, and write the question to ask for each. Then fill a one-page go-live review for Larkspur's alert, and start one for an AI tool in your own service.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: flag the claims, write the question for each, fill the go-live review for Larkspur, start your own.">
+        <defs>
+          <filter id="a6dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6dB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a6dL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a6dN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a6dS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a6dSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 34 L94 34 L110 50 L110 124 L40 124 Z" fill="#FFFFFF"/><path d="M94 34 L94 50 L110 50"/><path d="M52 64 L98 64" stroke="#435F5E" stroke-width="1.4"/><path d="M52 77 L84 77" stroke="#435F5E" stroke-width="1.4"/><path d="M52 90 L98 90" stroke="#435F5E" stroke-width="1.4"/><path d="M52 103 L84 103" stroke="#435F5E" stroke-width="1.4"/>
+          <circle cx="122" cy="50" r="6" fill="#FFE1D6"/>
+          <circle cx="122" cy="74" r="6" fill="#D3EEEC"/>
+          <circle cx="122" cy="98" r="6" fill="#FFE1D6"/>
+          <path d="M146 78 L190 78" marker-end="url(#a6dAr)"/>
+          <g transform="translate(204 44) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D3EEEC"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D3EEEC"/></g>
+          <path d="M254 50 L288 50 L304 66 L304 116 L254 116 Z" fill="#FFFFFF"/><path d="M288 50 L288 66 L304 66"/><path d="M266 80 L292 80" stroke="#435F5E" stroke-width="1.4"/><path d="M266 93 L278 93" stroke="#435F5E" stroke-width="1.4"/><path d="M266 106 L292 106" stroke="#435F5E" stroke-width="1.4"/>
+          <path d="M316 78 L360 78" marker-end="url(#a6dAr)"/>
+          <rect x="374" y="40" width="120" height="18" fill="#D9EBEA"/><rect x="374" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="404" y="58" width="30" height="18" fill="#FFE1D6" stroke-width="1.2"/><rect x="434" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="464" y="58" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="374" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="404" y="76" width="30" height="18" fill="#FFE1D6" stroke-width="1.2"/><rect x="434" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="464" y="76" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="374" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="404" y="94" width="30" height="18" fill="#FFE1D6" stroke-width="1.2"/><rect x="434" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="464" y="94" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="374" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="404" y="112" width="30" height="18" fill="#FFE1D6" stroke-width="1.2"/><rect x="434" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="464" y="112" width="30" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="374" y="40" width="120" height="90" fill="none"/>
+          <path d="M508 78 L552 78" marker-end="url(#a6dAr)"/>
+          <g transform="translate(566 44) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#D3EEEC"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#D3EEEC"/></g>
+          <rect x="620" y="52" width="66" height="16" fill="#D9EBEA"/><rect x="620" y="68" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="642" y="68" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="664" y="68" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="84" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="642" y="84" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="664" y="84" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="100" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="642" y="100" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="664" y="100" width="22" height="16" fill="#FFFFFF" stroke-width="1.2"/><rect x="620" y="52" width="66" height="64" fill="none"/>
+        </g>
+        <text class="a6dB" x="84" y="156" text-anchor="middle">Flag the claims</text>
+        <text class="a6dS" x="84" y="174" text-anchor="middle">7 min</text>
+        <text class="a6dL" x="254" y="156" text-anchor="middle">Ask the question</text>
+        <text class="a6dS" x="254" y="174" text-anchor="middle">4 min</text>
+        <text class="a6dL" x="434" y="156" text-anchor="middle">Fill Larkspur's review</text>
+        <text class="a6dS" x="434" y="174" text-anchor="middle">6 min</text>
+        <text class="a6dL" x="620" y="156" text-anchor="middle">Your own tool</text>
+        <text class="a6dS" x="620" y="174" text-anchor="middle">5 min</text>
+        <text class="a6dN" x="30" y="222">A claim is fine when you can say what evidence makes it true here.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - flag it, ask it, fill it, own it</figcaption>
+    </figure>
+
+    <div id="ahc-bench" data-mode="review"></div>
+    <noscript><p>The exercise needs JavaScript. The claims and the review template are in the starter folder.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Flag the claims.</strong> Seven minutes. In the exercise, read the twelve claims. Click each claim that should stop the go-live until it is answered: its tag changes from <em>Flag</em> to <em>Flagged</em>. Some claims are fine as written. Then press <em>Check my review</em>.</p>
+        <div class="prompt-box good"><span class="label">★ The six, after you have tried</span>c1   AUC on its own development data only
+c4   a benefit modelled, not measured
+c5   retrains itself every month
+c7   "every patient, including children",
+     but the intended use (c8) says adults
+c9   "no setup needed" at a new site
+c11  note text sent to a partner's model
+
+Fine as written: c2 c3 c6 c8 c10 c12</div>
+      </div>
+      <div class="step">
+        <p><strong>Ask the question.</strong> Four minutes. After checking, press <em>Show all six, and the question to ask</em>. For each flagged claim, write the one question you would send the vendor, and which session it comes from.</p>
+        <div class="prompt-box good"><span class="label">★ The questions, after you have tried</span>c1   Results from clinics that had no
+     part in building it? (session 3)
+c4   What happened to patients in a
+     real clinic? (sessions 1 and 2)
+c5   A written plan: what may change, and
+     how each change is tested? (session 6)
+c7   Tested on children? If not, adults
+     only, as written. (session 1)
+c9   A local check of alerts and
+     calibration before go-live? (session 3)
+c11  Who processes it, where, how long,
+     on what legal basis? (session 6)</div>
+      </div>
+      <div class="step">
+        <p><strong>Fill Larkspur's review.</strong> Six minutes. Open <code>go-live-review-template.md</code> from <a href="https://github.com/phoebefu6/learn-ai-healthcare-with-phoebe/tree/main/starter">the starter</a>, or copy its ten rows on paper. Fill it for the vendor's alert at Larkspur Harbour, using the claims and sessions 1 to 5. End with a decision: go live, go live with conditions, or not yet.</p>
+        <div class="prompt-box good"><span class="label">★ Larkspur's review, after you have tried</span>Intended use  adults, walk-in visits (c8);
+              not children
+Who decides   nurse lead; dismissals logged
+              with a reason (c6)
+Outside       two outside clinics, by age
+evidence      and sex (c2); ask for more
+Base rate     Harbour 6.0%; alerts a day:
+              unknown until the local check
+Local check   required first (c9)
+Changes       monthly retrain: no plan (c5)
+Data          note text to a partner (c11):
+              who, where, how long, basis?
+Monitoring    monthly report (c10); pause
+              level set by the nurse lead
+Accountable   clinic manager; vendor contact
+Stop rule     medical director, same day
+
+Decision: not yet. Conditions: answers
+on c1, c4, c5, c7, c9 and c11.</div>
+      </div>
+      <div class="step">
+        <p><strong>Your own tool.</strong> Five minutes. Pick one AI tool your service uses or is being offered. Fill the first five rows of the template for it, and mark each answer you could not find. Ask a partner which empty row worries them most.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A go-live review that cannot fail</span>Intended use: see the brochure.
+Who decides: the system.
+Evidence: the vendor's own AUC.
+Changes: the vendor handles it.
+Data: covered by the contract.
+Stop rule: call the vendor.
+
+Decision: go live.</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>After session 6</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Fill the full go-live review for one AI tool in your service, and mark every row where the evidence is missing.</li>
+      <li>Ask the vendor of that tool whether the model changes after go-live, and for their written plan if it does.</li>
+      <li>Draw every path patient data takes out of your clinic for that tool, and who receives it.</li>
+      <li>Check the date of every rule your plan relies on, including the EU date that moved to 2 August 2028.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 6 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A vendor says its alert "retrains itself every month on your data, so it keeps getting better". What is the most useful reply?</p>
+      <button class="qopt" type="button">A · Good: newer data always makes a model better</button>
+      <button class="qopt" type="button">B · Ask for the model's AUC from last month</button>
+      <button class="qopt" type="button">C · Ask for the written plan: what may change, how each change is tested, and what it does</button>
+      <button class="qopt" type="button">D · Ask them to retrain every week instead</button>
+      <p class="qwhy">Each retrain makes a new model with new errors. The FDA's change control plan has three parts: what may change, how each change is made and tested, and its impact.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · A 2025 planning memo says EU high-risk rules apply to AI in medical devices from 2 August 2027. What do you do?</p>
+      <button class="qopt" type="button">A · Update it: Regulation (EU) 2026/1744 moved that date to 2 August 2028</button>
+      <button class="qopt" type="button">B · Nothing: the 2024 text is the one that counts</button>
+      <button class="qopt" type="button">C · Drop EU rules from the plan, since the date moved</button>
+      <button class="qopt" type="button">D · Move the date to 2 August 2026 to be safe</button>
+      <p class="qwhy">The 2024 text said 2 August 2027. The July 2026 amendment moved Article 6(1) and Annex I systems to 2 August 2028. Check the date of the text you rely on.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · A vendor says "a clinician reviews every alert, so the tool is safe". What should the go-live review record?</p>
+      <button class="qopt" type="button">A · Nothing more: review by a clinician is enough</button>
+      <button class="qopt" type="button">B · Only the clinician's name</button>
+      <button class="qopt" type="button">C · The tool's explanation for each alert</button>
+      <button class="qopt" type="button">D · Who reviews, whether they can override and are recorded, and how often they actually catch errors</button>
+      <p class="qwhy">The rules ask for oversight a person can use. Whether people catch errors in practice is argued about, so record who checks, how, and what they find.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Art 6(1)(a) and (b), Annex I medical devices, Art 14(1) and 14(4)(d) human oversight; 2 August 2027 in the 2024 text</span><span class="note">Regulation (EU) 2024/1689 (AI Act), Official Journal 12 July 2024. Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Annex I high-risk dates moved to 2 August 2028</span><span class="note">Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal 24 July 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Human oversight mandatory; explainability tailored to user needs and risks</span><span class="note">Ministry of Health and Health Sciences Authority, Singapore, AIHGle 2.0, March 2026, pp. 10, 12</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Degree of human intervention; performance may deteriorate without detection; monitor real-world performance</span><span class="note">Health Sciences Authority, Regulatory Guidelines for Software Medical Devices, GL-04-R4, December 2025, pp. 34, 36, 37</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Six principles; human warranty; responsiveness</span><span class="note">World Health Organization, Ethics and governance of artificial intelligence for health, 2021, pp. xii-xiv</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Principle 10, monitoring in real-world use; the Human-AI team</span><span class="note">US FDA, Health Canada and UK MHRA, Good Machine Learning Practice guiding principles, October 2021</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Description of Modifications, Modification Protocol, Impact Assessment</span><span class="note">US FDA, Predetermined Change Control Plan guidance for AI-enabled device software functions, 4 December 2024, reissued 18 August 2025, pp. 6-7</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Harmonised reporting guidance; supersedes TRIPOD 2015</span><span class="note">Collins GS et al., TRIPOD+AI statement, BMJ, 16 April 2024 (abstract)</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Inaccuracies noted occasionally; fluent made-up text</span><span class="note">Lukac PJ et al., NEJM AI, November 2025 (abstract); Koenecke A et al., ACM FAccT 2024</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The review exercise and its six gaps</span><span class="note">Checked in the page against the constructed claims; a separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The vendor, its claims, Larkspur's review and stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 6 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Intended use</b><span>Which patients, setting, decision.</span></div>
+      <div class="cheat-item"><b>Oversight</b><span>A named person who can override.</span></div>
+      <div class="cheat-item"><b>EU date</b><span>Annex I medical AI: 2 August 2028.</span></div>
+      <div class="cheat-item"><b>Change plan</b><span>What may change, how tested, impact.</span></div>
+      <div class="cheat-item"><b>Data paths</b><span>Who, where, how long, legal basis.</span></div>
+      <div class="cheat-item"><b>Evidence</b><span>Outside sites, by group, TRIPOD+AI.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Where next</span>
+    <p>That is the last of the six sessions. You can now judge an AI tool in a clinic from its label to its go-live review. To go further into risk tiers, obligations and how an organisation governs AI across many tools, continue with <a href="https://phoebefu6.github.io/learn-ai-governance-with-phoebe/">AI Governance &amp; the EU AI Act</a>.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 6 of 6 · learn-ai-healthcare-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a5-scheduling-and-no-shows.html">← Prev: Scheduling and no-shows</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

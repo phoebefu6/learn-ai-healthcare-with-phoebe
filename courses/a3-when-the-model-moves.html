@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. The same alert, moved to a second clinic, catches far fewer urgent patients. Learn the difference between ranking (AUC) and calibration, what recalibration fixes and what it does not, and plan a local check before go-live.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="When the model moves to a new clinic - learn AI in healthcare with phoebe">
+<meta property="og:description" content="Session 3 of 6. The same alert, moved to a second clinic, catches far fewer urgent patients. Learn the difference between ranking (AUC) and calibration, what recalibration fixes and what it does not, and plan a local check before go-live.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/courses/a3-when-the-model-moves.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When the model moves to a new clinic - learn AI in healthcare with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. The same alert, moved to a second clinic, catches far fewer urgent patients. Learn the difference between ranking (AUC) and calibration, what recalibration fixes and what it does not, and plan a local check before go-live.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-ai-healthcare-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · When the model moves to a new clinic - learn AI in healthcare with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-ai-healthcare-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">AI in Healthcare · Session 3 of 6</div>
+    <h1>When the model moves to a <span class="accent">new clinic</span></h1>
+    <p class="sub">Larkspur's urgent-care alert was built on visits at North. Now Harbour wants it. Same software, same threshold, different patients and different habits. This session shows what happens to the alert when it moves, separates two things that can go wrong, and ends with a check to run before any model goes live at a new site.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Clinic and hospital operations leads, analysts and clinicians</span>
+      <span class="chip audience">No code: the exercise runs in the page</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Why a model weakens at a new site, what calibration is, and the local check</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: Check it before go-live</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">Session 2 chose a threshold at <strong>Larkspur North</strong>, where the alert was built. Every number there was measured on North's own patients. This session moves the alert to <strong>Larkspur Harbour</strong>, the second constructed clinic. Larkspur, its patients and every number about them are made up for teaching; the reasons Harbour differs are constructed too. The studies, guidance and quotes are real, read on 19 December 2026. These sessions teach how to judge AI tools and the work around them, not how to diagnose or treat anyone, and nothing here is medical advice. <strong>Dataset shift</strong> means the data a model meets in use differs from the data it was built on.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> You leave with a local-check plan for one model at one site: what to measure before go-live, for how long, what result stops it, who signs it off, and what is watched every month after.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the ranking weakens</span>
+      <h2>The same alert at a new clinic</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Harbour serves an older area, and its nurses record readings differently. These are constructed reasons, but both kinds happen in real clinics. The alert's code did not change. Its results did: at the same 5% threshold, it catches 37% of Harbour's urgent patients, against 69% at North.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two clinic buildings. Larkspur North, where the alert was built, on the left; Larkspur Harbour, the new site, on the right, with a page of readings recorded differently. A bell travels between them on an arrow: same alert, same threshold. Below, at a 5% threshold: North catches 83 of 120 urgent cases, 69%, AUC 0.905; Harbour catches 67 of 180, 37%, AUC 0.757.">
+        <defs>
+          <filter id="a3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3aA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a3aB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a3aL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a3aN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a3aS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a3aSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 90 L120 56 L180 90 L180 166 L60 166 Z" fill="#D3EEEC"/>
+          <path d="M108 166 L108 128 L132 128 L132 166" fill="none"/>
+          <path d="M76 108 L96 108 L96 126 L76 126 Z" fill="#FFFFFF"/>
+          <path d="M144 108 L164 108 L164 126 L144 126 Z" fill="#FFFFFF"/>
+          <g transform="translate(346 80) scale(1.0)"><path d="M6 40 C12 34 10 22 12 16 C14 7 19 5 24 5 C29 5 34 7 36 16 C38 22 36 34 42 40 Z" fill="#FFE1D6"/><path d="M18 45 C20 51 28 51 30 45"/><path d="M24 5 L24 1"/></g>
+          <path d="M196 152 L544 152" marker-end="url(#a3aAr)"/>
+          <path d="M560 90 L620 56 L680 90 L680 166 L560 166 Z" fill="#FFFFFF"/>
+          <path d="M608 166 L608 128 L632 128 L632 166" fill="none"/>
+          <path d="M576 108 L596 108 L596 126 L576 126 Z" fill="#FFFFFF"/>
+          <path d="M644 108 L664 108 L664 126 L644 126 Z" fill="#FFFFFF"/>
+          <path d="M700 74 L740 74 L756 90 L756 146 L700 146 Z" fill="#FFFFFF"/><path d="M740 74 L740 90 L756 90"/><path d="M712 104 L744 104" stroke="#435F5E" stroke-width="1.4"/><path d="M712 117 L730 117" stroke="#435F5E" stroke-width="1.4"/><path d="M712 130 L744 130" stroke="#435F5E" stroke-width="1.4"/>
+          <rect x="120" y="262" width="300" height="16" rx="6" fill="#FFFFFF"/>
+          <rect x="120" y="262" width="207" height="16" rx="6" fill="#D3EEEC"/>
+          <rect x="120" y="290" width="300" height="16" rx="6" fill="#FFFFFF"/>
+          <rect x="120" y="290" width="111" height="16" rx="6" fill="#FFE1D6"/>
+        </g>
+        <text class="a3aA" x="40" y="34">ONE ALERT, TWO CLINICS</text>
+        <text class="a3aB" x="120" y="192" text-anchor="middle">Larkspur North</text>
+        <text class="a3aS" x="120" y="208" text-anchor="middle">where it was built</text>
+        <text class="a3aS" x="370" y="70" text-anchor="middle">same alert, same threshold</text>
+        <text class="a3aB" x="620" y="192" text-anchor="middle">Larkspur Harbour</text>
+        <text class="a3aS" x="620" y="208" text-anchor="middle">older area; readings</text>
+        <text class="a3aS" x="620" y="224" text-anchor="middle">recorded differently</text>
+        <text class="a3aA" x="40" y="248">AT A 5% THRESHOLD, SHARE OF URGENT CASES CAUGHT</text>
+        <text class="a3aL" x="40" y="274">North</text>
+        <text class="a3aS" x="432" y="274">83 of 120 (69%), AUC 0.905</text>
+        <text class="a3aL" x="40" y="302">Harbour</text>
+        <text class="a3aS" x="432" y="302">67 of 180 (37%), AUC 0.757</text>
+        <text class="a3aN" x="40" y="324">Constructed Larkspur numbers and reasons.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - same code, same threshold, half the catch</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What AUC measures<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>AUC</strong> is the chance that an urgent case scores above a non-urgent one, if you pick one of each at random. It measures <strong>ranking</strong>: does the alert put the urgent patients near the top? At North it is 0.905. At Harbour it is 0.757. A value of 0.5 is no better than a coin. Harbour's patients are ranked less well, so at any threshold more urgent patients sit below the line.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Dataset shift, in the literature<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Samuel Finlayson and colleagues wrote in the New England Journal of Medicine in 2021: "Dataset shift occurs when a machine-learning system underperforms because of a mismatch between the data set with which it was developed and the data on which it is deployed." They describe shifts in technology, in the population and setting, and in behaviour, such as how staff record things. Medical device regulators in the US, Canada and the UK name the remedy in their third principle of 2021: "Clinical Study Participants and Data Sets Are Representative of the Intended Patient Population".</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Hospitals leave fingerprints<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>A 2018 study by John Zech and colleagues trained an image model to find pneumonia on chest X-rays from three hospital systems. The pneumonia rate was 34.2% at one and about 1% at the others, so "merely sorting by hospital system achieved an AUC of 0.861". The models could tell which hospital system an X-ray came from for 99.95% of images from one system and 99.98% from another. A model can learn the site instead of the patient, and then fail when the site changes. This is the one image model in these sessions; the lesson travels to any score.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A sepsis alert switched off.</strong> Finlayson and colleagues describe the sepsis model at the University of Michigan in 2020: "in April 2020, the model had to be deactivated because of spurious alerting owing to changes in patients' demographic characteristics associated with the coronavirus disease 2019 pandemic." The patients changed, and fevers meant something different. Nobody changed the model. The clinic around it changed.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers calibration</span>
+      <h2>Ranking is not the whole story: calibration</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A model can rank patients in a sensible order and still give the wrong numbers. <strong>Calibration</strong> is whether predicted risk matches what happens: of visits given a 10% risk, do about 10 in 100 turn out urgent? At Harbour, the alert says the average visit has a 2.17% risk. The real rate is 6.0%. Almost every group is predicted too low.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paired bars for seven groups of Harbour visits, by the risk the alert predicted, as built. Each pair shows predicted risk and the share that were urgent. 0-1%: predicted 0.3%, actual 2.6%. 1-2%: 1.4% and 5.8%. 2-5%: 3.1% and 9.2%. 5-10%: 7.0% and 18.9%. 10-20%: 13.9% and 24.4%. 20-40%: 26.4% and 25.0%. 40-100%: 54.0% and 58.3%. On the right, the average for all visits: predicted 2.17%, actual 6.0%.">
+        <defs>
+          <filter id="a3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3bA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a3bB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a3bL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a3bN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a3bS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a3bSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="466" y="26" width="14" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="580" y="26" width="14" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="62" width="3" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="75" width="21" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="96" width="11" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="109" width="46" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="130" width="25" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="143" width="74" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="164" width="56" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="177" width="151" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="198" width="111" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="211" width="195" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="232" width="211" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="245" width="200" height="10" rx="6" fill="#FFE1D6"/>
+          <rect x="160" y="266" width="432" height="10" rx="6" fill="#D3EEEC"/>
+          <rect x="160" y="279" width="466" height="10" rx="6" fill="#FFE1D6"/>
+          <path d="M686 60 L686 290" fill="none" stroke-dasharray="6 5"/>
+          <rect x="716" y="207" width="44" height="43" rx="6" fill="#D3EEEC"/>
+          <rect x="784" y="130" width="44" height="120" rx="6" fill="#FFE1D6"/>
+        </g>
+        <text class="a3bA" x="40" y="34">HARBOUR, AS BUILT: PREDICTED AND WHAT HAPPENED</text>
+        <text class="a3bS" x="486" y="35">predicted risk</text>
+        <text class="a3bS" x="600" y="35">share urgent</text>
+        <text class="a3bS" x="40" y="77">0-1%, 1,829 visits</text>
+        <text class="a3bS" x="171" y="71">0.3%</text>
+        <text class="a3bS" x="189" y="84">2.6%</text>
+        <text class="a3bS" x="40" y="111">1-2%, 466 visits</text>
+        <text class="a3bS" x="179" y="105">1.4%</text>
+        <text class="a3bS" x="214" y="118">5.8%</text>
+        <text class="a3bS" x="40" y="145">2-5%, 411 visits</text>
+        <text class="a3bS" x="193" y="139">3.1%</text>
+        <text class="a3bS" x="242" y="152">9.2%</text>
+        <text class="a3bS" x="40" y="179">5-10%, 164 visits</text>
+        <text class="a3bS" x="224" y="173">7.0%</text>
+        <text class="a3bS" x="319" y="186">18.9%</text>
+        <text class="a3bS" x="40" y="213">10-20%, 78 visits</text>
+        <text class="a3bS" x="279" y="207">13.9%</text>
+        <text class="a3bS" x="363" y="220">24.4%</text>
+        <text class="a3bS" x="40" y="247">20-40%, 40 visits</text>
+        <text class="a3bS" x="379" y="241">26.4%</text>
+        <text class="a3bS" x="368" y="254">25.0%</text>
+        <text class="a3bS" x="40" y="281">40-100%, 12 visits</text>
+        <text class="a3bS" x="600" y="275">54.0%</text>
+        <text class="a3bS" x="634" y="288">58.3%</text>
+        <text class="a3bL" x="712" y="96">All 3,000 visits</text>
+        <text class="a3bS" x="738" y="201" text-anchor="middle">2.17%</text>
+        <text class="a3bS" x="738" y="266" text-anchor="middle">predicted</text>
+        <text class="a3bB" x="806" y="124" text-anchor="middle">6.0%</text>
+        <text class="a3bS" x="806" y="266" text-anchor="middle">actual</text>
+        <text class="a3bN" x="40" y="320">Constructed. Groups by the risk the alert gave; bars on one scale. North's groups sit much closer.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - harbour's risks are too low in almost every group</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two questions, two answers<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Ask two separate questions of any risk score. <strong>Ranking</strong> (AUC): are the urgent patients near the top of the list? <strong>Calibration</strong>: when the score says 5%, is it about 5%? At North both answers are good: average predicted risk 2.05% against an actual 2.0%. At Harbour both got worse, and calibration got much worse: a visit the alert calls 3.1% turns out urgent 9.2% of the time.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why calibration matters for decisions<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Ben Van Calster and colleagues called calibration "the Achilles heel of predictive analytics" in 2019. They write: "It is often overlooked that estimated risks can be unreliable even when the algorithms have good discrimination." Discrimination is their word for ranking. And: "overestimation of risk leads to overtreatment. Conversely, underestimation leads to undertreatment." Harbour's alert underestimates, so a threshold chosen at North rings too rarely there.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Two models, same ranking, twice the patients<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Van Calster and colleagues give a UK example. Two heart-risk tools had almost the same AUC in 2 million patients, 0.771 and 0.776. At a 20% threshold, one picked 110 per 1,000 men aged 35 to 74 for treatment; the other picked "almost twice as many (206 per 1000 men)" because it overestimated risk. Same ranking, very different workload. A threshold only means something if the scores are calibrated where they are used.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Higher PPV, fewer patients caught.</strong> At a 5% threshold, 22.8% of Harbour's alerts are urgent, against 14.6% at North. On its own, that looks better. It is the base rate from session 2: urgent cases are three times as common at Harbour, so more of any alert's hits are real. The same alert still misses 113 of Harbour's 180 urgent patients. A single good-looking number from a new site needs the other two beside it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the local check and recalibration</span>
+      <h2>The local check, and what recalibration fixes</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Before a model goes live at a new site, check it on that site's own recent visits. If the scores are too low or too high overall, they can be <strong>recalibrated</strong>: every score is moved by the same step, so the average matches the site's real rate. This fixes the level of the scores. It does not fix their order.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five example visits drawn as dots on a risk scale, before and after recalibration. As built: 0.3%, 0.8%, 2%, 5% and 12%; only the last is above the 10% threshold line. Parallel arrows move each dot by the same step. Recalibrated: 1.0%, 2.8%, 6.7%, 15.6% and 32.4%; two are above the line. The order of the dots does not change. A box on the right gives Harbour&#x27;s results at 10%.">
+        <defs>
+          <filter id="a3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3cA { font: 700 11px Inter, sans-serif; fill: #0A4F4F; }
+          .a3cH { font: 800 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a3cL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a3cN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a3cS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a3cSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M363 66 L363 214" fill="none" stroke-dasharray="6 5"/>
+          <circle cx="56" cy="90" r="7" fill="#D3EEEC"/>
+          <circle cx="140" cy="90" r="7" fill="#D3EEEC"/>
+          <circle cx="219" cy="90" r="7" fill="#D3EEEC"/>
+          <circle cx="300" cy="90" r="7" fill="#D3EEEC"/>
+          <circle cx="381" cy="90" r="7" fill="#FFE1D6"/>
+          <path d="M64 98 L155 182" marker-end="url(#a3cAr)"/>
+          <path d="M148 98 L239 182" marker-end="url(#a3cAr)"/>
+          <path d="M227 98 L318 182" marker-end="url(#a3cAr)"/>
+          <path d="M308 98 L399 182" marker-end="url(#a3cAr)"/>
+          <path d="M389 98 L480 182" marker-end="url(#a3cAr)"/>
+          <circle cx="163" cy="190" r="7" fill="#D3EEEC"/>
+          <circle cx="247" cy="190" r="7" fill="#D3EEEC"/>
+          <circle cx="326" cy="190" r="7" fill="#D3EEEC"/>
+          <circle cx="407" cy="190" r="7" fill="#FFE1D6"/>
+          <circle cx="488" cy="190" r="7" fill="#FFE1D6"/>
+          <rect x="596" y="74" width="244" height="124" rx="10" fill="#FFFFFF"/>
+        </g>
+        <text class="a3cA" x="40" y="34">RECALIBRATION MOVES EVERY SCORE BY THE SAME STEP</text>
+        <text class="a3cS" x="363" y="58" text-anchor="middle">10% threshold</text>
+        <text class="a3cS" x="56" y="78" text-anchor="middle">0.3%</text>
+        <text class="a3cS" x="140" y="78" text-anchor="middle">0.8%</text>
+        <text class="a3cS" x="219" y="78" text-anchor="middle">2%</text>
+        <text class="a3cS" x="300" y="78" text-anchor="middle">5%</text>
+        <text class="a3cS" x="381" y="78" text-anchor="middle">12%</text>
+        <text class="a3cL" x="404" y="94">as built</text>
+        <text class="a3cS" x="163" y="214" text-anchor="middle">1.0%</text>
+        <text class="a3cS" x="247" y="214" text-anchor="middle">2.8%</text>
+        <text class="a3cS" x="326" y="214" text-anchor="middle">6.7%</text>
+        <text class="a3cS" x="407" y="214" text-anchor="middle">15.6%</text>
+        <text class="a3cS" x="488" y="214" text-anchor="middle">32.4%</text>
+        <text class="a3cL" x="510" y="194">recalibrated</text>
+        <text class="a3cH" x="608" y="102.0">Harbour, at a 10% threshold</text>
+        <text class="a3cS" x="608" y="118.0">As built: 130 alerts a year,</text>
+        <text class="a3cS" x="608" y="133.0">36 of 180 caught.</text>
+        <text class="a3cS" x="608" y="148.0">Recalibrated: 482 alerts a year,</text>
+        <text class="a3cS" x="608" y="163.0">1.9 a day, 84 of 180 caught.</text>
+        <text class="a3cS" x="608" y="178.0">AUC 0.757 before and after.</text>
+        <text class="a3cL" x="40" y="252">Example visits, constructed. Every visit keeps its place in the order; only the scale under them moves.</text>
+        <text class="a3cN" x="40" y="274">Dots are spaced on the log-odds scale, the scale the model uses inside, where the step is the same size.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - recalibration moves the level, not the order</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What recalibration did at Harbour<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Larkspur's data analyst moved every Harbour score up by the same step, so the average predicted risk became 6.00%, the real rate. The AUC stayed at 0.757, because nobody's place in the order changed. At a 10% threshold, alerts went from 130 to 482 a year, 1.9 a day, and urgent cases caught from 36 to 84 of 180. The threshold now means what the nurses think it means. More patients are caught, at the cost of more alerts.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What it did not fix<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Recalibration fixes the level. It cannot repair a ranking that is weaker at Harbour. It can also overshoot at the top. After recalibration, the group predicted at 27.4% was urgent 19.7% of the time, and the group predicted at 55.5% was urgent 29.7% of the time. In the exercise chart, those top circles turn coral, far from the line. A recalibrated model still needs checking, group by group, on the site's own visits.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Monitoring after go-live<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The check does not end at go-live. Singapore's Health Sciences Authority, in its December 2025 guidelines for software medical devices, says: "After deployment, collect real-world data to confirm that the software continues to remain safe and effective." It warns that "the system's performance may deteriorate over time without detection." Singapore's AI in Healthcare Guidelines 2.0, March 2026, say monitoring "should be conducted periodically to detect any anomalies or unexpected behaviour." For how to monitor a model in production, see <a href="https://phoebefu6.github.io/learn-ai-observability-with-phoebe/">AI Observability</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Harbour's silent three months.</strong> In the constructed Larkspur story, Harbour ran the alert silently for three months before go-live: scores were recorded, nobody was alerted, and the nurse lead's own triage carried on as before. Then the data analyst compared the scores with what happened. The average predicted risk was a third of the real rate. Switching it on as the vendor sheet suggested would have missed 113 of 180 urgent patients a year at the 5% threshold chosen at North.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Check it before go-live</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Compare the alert at North and Harbour in the exercise, recalibrate it for Harbour and see what changes, count the same results in the starter file, then write a local-check plan for one model at your own site.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: compare the two clinics, recalibrate for Harbour, count in the starter, write your local-check plan.">
+        <defs>
+          <filter id="a3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0E2A2A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3dB { font: 800 12px Inter, sans-serif; fill: #9A3412; }
+          .a3dL { font: 600 12px Inter, sans-serif; fill: #0E2A2A; }
+          .a3dN { font: 400 12px Inter, sans-serif; fill: #435F5E; }
+          .a3dS { font: 400 11px Inter, sans-serif; fill: #435F5E; }
+        </style>
+        <g filter="url(#a3dSk)" fill="none" stroke="#0E2A2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(64 66) scale(0.5)"><path d="M0 34 L60 0 L120 34 L120 110 L0 110 Z" fill="#D3EEEC"/><path d="M48 110 L48 72 L72 72 L72 110" fill="none"/><path d="M16 52 L36 52 L36 70 L16 70 Z" fill="#FFFFFF"/><path d="M84 52 L104 52 L104 70 L84 70 Z" fill="#FFFFFF"/></g>
+          <g transform="translate(150 66) scale(0.5)"><path d="M0 34 L60 0 L120 34 L120 110 L0 110 Z" fill="#FFFFFF"/><path d="M48 110 L48 72 L72 72 L72 110" fill="none"/><path d="M16 52 L36 52 L36 70 L16 70 Z" fill="#FFFFFF"/><path d="M84 52 L104 52 L104 70 L84 70 Z" fill="#FFFFFF"/></g>
+          <path d="M228 90 L322 90" marker-end="url(#a3dAr)"/>
+          <g transform="translate(336 56) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#FFE1D6"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M420 90 L468 90" marker-end="url(#a3dAr)"/>
+          <path d="M482 67 L482 119 C482 131 562 131 562 119 L562 67 Z" fill="#D3EEEC"/><ellipse cx="522.0" cy="67" rx="40.0" ry="9" fill="#FFFFFF"/>
+          <path d="M576 90 L624 90" marker-end="url(#a3dAr)"/>
+          <path d="M638 46 L688 46 L704 62 L704 130 L638 130 Z" fill="#FFE1D6"/><path d="M688 46 L688 62 L704 62"/><path d="M650 76 L692 76" stroke="#435F5E" stroke-width="1.4"/><path d="M650 89 L678 89" stroke="#435F5E" stroke-width="1.4"/><path d="M650 102 L692 102" stroke="#435F5E" stroke-width="1.4"/><path d="M650 115 L678 115" stroke="#435F5E" stroke-width="1.4"/>
+          <rect x="720" y="58" width="112" height="18" fill="#D9EBEA"/><rect x="720" y="76" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="748" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="776" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="804" y="76" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="720" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="748" y="94" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="776" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="804" y="94" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="720" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="748" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="776" y="112" width="28" height="18" fill="#D3EEEC" stroke-width="1.2"/><rect x="804" y="112" width="28" height="18" fill="#FFFFFF" stroke-width="1.2"/><rect x="720" y="58" width="112" height="72" fill="none"/>
+        </g>
+        <text class="a3dB" x="140" y="172" text-anchor="middle">Compare two clinics</text>
+        <text class="a3dS" x="140" y="190" text-anchor="middle">5 min</text>
+        <text class="a3dL" x="371" y="172" text-anchor="middle">Recalibrate</text>
+        <text class="a3dS" x="371" y="190" text-anchor="middle">6 min</text>
+        <text class="a3dL" x="522" y="172" text-anchor="middle">Count in the starter</text>
+        <text class="a3dS" x="522" y="190" text-anchor="middle">5 min</text>
+        <text class="a3dL" x="726" y="172" text-anchor="middle">Your local-check plan</text>
+        <text class="a3dS" x="726" y="190" text-anchor="middle">6 min</text>
+        <text class="a3dN" x="30" y="224">A model that worked somewhere else has not yet worked here.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - compare it, recalibrate it, count it, plan the check</figcaption>
+    </figure>
+
+    <div id="ahc-bench" data-mode="shift"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Compare two clinics.</strong> Five minutes. In the exercise, press <em>North (where it was built)</em> with the threshold at <em>5%</em>. Write the AUC, the average predicted risk against the actual rate, and the urgent cases caught. Then press <em>Harbour (new site)</em> and write the same three.</p>
+        <div class="prompt-box good"><span class="label">★ The two clinics, after you have tried</span>               North        Harbour
+AUC            0.905        0.757
+Predicted      2.05%        2.17%
+Actual rate    2.0%         6.0%
+Caught at 5%   83 of 120    67 of 180
+
+Harbour: ranking weaker, and risks
+far too low in almost every group.</div>
+      </div>
+      <div class="step">
+        <p><strong>Recalibrate.</strong> Six minutes. Press <em>Recalibrated for Harbour</em>. Try <em>2%</em>, <em>5%</em> and <em>10%</em>, and press <em>As built</em> to compare. Write what changes and what does not. Then look at the chart: which circles are far from the line now?</p>
+        <div class="prompt-box good"><span class="label">★ What changed, after you have tried</span>Average predicted   2.17% -&gt; 6.00%
+AUC                 0.757 -&gt; 0.757
+At 10%, as built    130 alerts, 36 caught
+At 10%, recal.      482 alerts (1.9 a day),
+                    84 of 180 caught
+Now too high: the top groups, predicted
+27.4% and 55.5%, were urgent 19.7% and
+29.7% of the time.</div>
+      </div>
+      <div class="step">
+        <p><strong>Count in the starter.</strong> Five minutes. Open <code>larkspur-visits-harbour.csv</code> from <a href="https://github.com/phoebefu6/learn-ai-healthcare-with-phoebe/tree/main/starter">the starter</a>. Filter <code>risk_score</code> to 0.05 or more, count the rows and add up <code>urgent</code>. Compare with North's file from session 2. On paper, use the numbers in Part 1.</p>
+        <div class="prompt-box good"><span class="label">★ The counts, after you have tried</span>Harbour, risk_score at or above 0.05
+  rows (alerts in a year)   294
+  urgent among them          67
+  urgent in the whole file  180
+  missed                    113
+North, same filter: 567 rows, 83 urgent.
+Half the visits, more urgent cases,
+fewer caught.</div>
+      </div>
+      <div class="step">
+        <p><strong>Your local-check plan.</strong> Six minutes. Pick one model your service runs or is buying, and the site it would go live at. Write: how it runs before go-live, what you measure, what result stops it, who signs it off, and what is watched each month after. Ask a partner to find the gap.</p>
+        <div class="prompt-box good"><span class="label">★ Larkspur Harbour, a filled example</span>Before    run silently for 3 months: score
+          every visit, alert nobody
+Measure   AUC; average predicted against
+          actual rate; each risk group;
+          alerts a day and caught at
+          the chosen threshold
+Stop if   predicted and actual rates
+          differ by more than the team
+          agreed, or caught is below it
+Signs     the medical director, after
+          the data analyst's report
+After     monthly: alerts, dismissals,
+          confirmed urgent cases</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A go-live with no local check</span>Validated by the vendor at partner sites.
+Threshold: 5%, as at North.
+Local data: not needed.
+Monitoring: if staff complain.
+
+Who would notice the alert catching
+half as many patients?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>For one model your service uses, find out where it was built and tested, and how those patients differ from yours.</li>
+      <li>Ask for its average predicted risk and your site's real rate over the same months. Write both numbers side by side.</li>
+      <li>Write the result that would make you switch the model off, before anyone needs it.</li>
+      <li>Find who would see a monthly report on the model today. If nobody, write who should.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Harbour's scores are recalibrated so the average predicted risk matches the real 6.0%. What happens to the AUC?</p>
+      <button class="qopt" type="button">A · It rises to North's 0.905</button>
+      <button class="qopt" type="button">B · It stays at 0.757: the order of the patients does not change</button>
+      <button class="qopt" type="button">C · It falls, because more alerts ring</button>
+      <button class="qopt" type="button">D · It can no longer be measured</button>
+      <p class="qwhy">Recalibration moves every score by the same step. It fixes the level, not the ranking, so the AUC is unchanged.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · At 5%, 22.8% of Harbour's alerts are urgent, against 14.6% at North. What does that show?</p>
+      <button class="qopt" type="button">A · The alert works better at Harbour</button>
+      <button class="qopt" type="button">B · Harbour's nurses record readings more carefully</button>
+      <button class="qopt" type="button">C · The threshold is too low at North</button>
+      <button class="qopt" type="button">D · Urgent cases are more common at Harbour, while it catches only 37% of them</button>
+      <p class="qwhy">PPV rises with the base rate. Harbour's 6.0% rate lifts PPV even as the alert misses 113 of 180 urgent patients.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · A vendor says its alert needs no setup at a new site. Which check would most likely have caught Harbour's problem before go-live?</p>
+      <button class="qopt" type="button">A · A few months of silent scoring, comparing predicted risk with what happened</button>
+      <button class="qopt" type="button">B · A demonstration on the vendor's own test data</button>
+      <button class="qopt" type="button">C · Asking the vendor for its AUC</button>
+      <button class="qopt" type="button">D · Training the nurses on the alert screen</button>
+      <p class="qwhy">Only the site's own visits show its base rate, its calibration and its ranking. A vendor's AUC from elsewhere cannot.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Definition of dataset shift; Michigan's sepsis model deactivated in April 2020</span><span class="note">Finlayson SG et al., The Clinician and Dataset Shift in Artificial Intelligence, New England Journal of Medicine, 15 July 2021 (author manuscript). Read 19 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Hospital system sorting alone reached AUC 0.861; models detected the hospital system of a radiograph</span><span class="note">Zech JR et al., Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs, PLOS Medicine, 6 November 2018</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Risks unreliable even with good discrimination; over- and underestimation; 110 against 206 per 1,000 men</span><span class="note">Van Calster B et al., Calibration: the Achilles heel of predictive analytics, BMC Medicine, 16 December 2019</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Principle 3: data sets representative of the intended patient population</span><span class="note">US FDA, Health Canada and UK MHRA, Good Machine Learning Practice for Medical Device Development: Guiding Principles, October 2021</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Collect real-world data after deployment; performance may deteriorate without detection</span><span class="note">Health Sciences Authority, Singapore, Regulatory Guidelines for Software Medical Devices, GL-04-R4, December 2025, pp. 16, 36</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Periodic monitoring after deployment</span><span class="note">Ministry of Health and Health Sciences Authority, Singapore, AIHGle 2.0, March 2026, p. 19</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The shift exercise: AUC, calibration and recalibration at both sites</span><span class="note">Calculated in the page from the constructed visits; a separate Python program gives the same results</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Larkspur North and Harbour, their visits, reasons and stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>AUC</b><span>Ranking: does an urgent case score above a non-urgent one?</span></div>
+      <div class="cheat-item"><b>Calibration</b><span>Does a 5% risk mean about 5 in 100?</span></div>
+      <div class="cheat-item"><b>Dataset shift</b><span>New patients or habits; the model did not change.</span></div>
+      <div class="cheat-item"><b>Recalibrate</b><span>Fixes the level of scores, not their order.</span></div>
+      <div class="cheat-item"><b>Local check</b><span>Score silently on your own visits before go-live.</span></div>
+      <div class="cheat-item"><b>Monitor</b><span>Monthly: alerts, dismissals, confirmed cases.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Sessions 2 and 3 judged a tool that gives a score, with counts and rates. Session 4 judges a tool that writes: an AI scribe drafting a visit note, checked line by line against what was said.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-ai-healthcare-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a2-triage-alerts-and-the-base-rate.html">← Prev: Triage alerts and the base rate</a> &nbsp;·&nbsp; <a href="a4-documentation-and-ai-scribes.html">Next: Documentation and AI scribes →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/model-data.js?v=1"></script>
+<script src="../assets/model-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
